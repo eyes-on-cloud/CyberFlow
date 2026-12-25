@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+logs/*
+storage/*
+exports/*
+!storage/.gitkeep
+!exports/.gitkeep
+# Network captures and sensitive traffic data
+datasets/*
+!datasets/.gitkeep
+# Development backup files
+dashboard/*_backup.py
+packet_engine/*_backup.py
