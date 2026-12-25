@@ -1,0 +1,14 @@
+[
+    {
+        "source_ip": "192.168.0.21",
+        "total_flows": 5966,
+        "anomalous_flows": 299,
+        "suspicious_scan_windows": 55,
+        "scan_types": "{\"normal\": 11, \"repeated_connection_attempts\": 3, \"vertical_port_scan\": 55}",
+        "correlated_anomalous_flows": 230,
+        "max_syn_rate": 577.0,
+        "max_unique_destination_ports": 118,
+        "lowest_anomaly_score": -0.14272817636047752,
+        "assessment": "Multiple detection signals"
+    }
+]

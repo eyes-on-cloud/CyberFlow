@@ -1,17 +1,24 @@
+# Python environments
 venv/
 .venv/
+
+# Python cache
 __pycache__/
+**/__pycache__/
 .pytest_cache/
 *.py[cod]
+
+# Secrets
 .env
+.env.*
+
+# Logs
 logs/*
-storage/*
-exports/*
-!storage/.gitkeep
-!exports/.gitkeep
-# Network captures and sensitive traffic data
-datasets/*
-!datasets/.gitkeep
-# Development backup files
+
+# Keep all exports, but exclude packet captures
+*.pcap
+*.pcapng
+
+# Development backups
 dashboard/*_backup.py
 packet_engine/*_backup.py

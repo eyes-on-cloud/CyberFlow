@@ -1,0 +1,2 @@
+src_ip,total_flows,total_packets,total_bytes,average_packets_per_flow
+192.168.0.21,5966,49695,2904672,8.329701642641636

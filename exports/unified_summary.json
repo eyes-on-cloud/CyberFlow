@@ -1,0 +1,25 @@
+{
+    "input_files": {
+        "anomaly_results": "C:\\Users\\asus\\Documents\\CyberFlow\\exports\\anomaly_results.csv",
+        "port_scan_results": "C:\\Users\\asus\\Documents\\CyberFlow\\exports\\port_scan_results.csv"
+    },
+    "total_flows": 5966,
+    "anomalous_flows": 299,
+    "normal_flows": 5667,
+    "total_scan_windows": 69,
+    "suspicious_scan_windows": 55,
+    "non_suspicious_scan_windows": 14,
+    "scan_classifications": {
+        "normal": 11,
+        "repeated_connection_attempts": 3,
+        "vertical_port_scan": 55
+    },
+    "correlated_anomalous_flows": 230,
+    "unified_event_counts": {
+        "combined_evidence": 54,
+        "behavioural_scan_only": 1,
+        "flow_anomaly_only": 69
+    },
+    "total_unified_events": 124,
+    "interpretation": "These results identify statistical anomalies and suspicious behavioural patterns. They do not independently establish malicious intent or confirm an attack."
+}

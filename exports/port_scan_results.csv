@@ -1,0 +1,70 @@
+source_ip,window_start,window_seconds,tcp_packets,syn_packets,syn_rate,rst_packets,unique_destination_ports,unique_destination_ips,repeated_attempts,scan_type,suspicious,reasons
+192.168.0.21,1611056337.0,1.0,22,10,10.0,10,1,1,9,normal,False,
+192.168.0.21,1611056338.0,1.0,522,245,245.0,245,15,1,230,repeated_connection_attempts,False,245 initial SYN requests; SYN rate of 245.00 packets/second; 230 repeated SYN attempts
+192.168.0.21,1611056339.0,1.0,359,173,173.0,173,9,1,164,repeated_connection_attempts,False,173 initial SYN requests; SYN rate of 173.00 packets/second; 164 repeated SYN attempts
+192.168.0.21,1611056340.0,1.0,823,410,410.0,407,26,1,384,vertical_port_scan,True,26 unique destination ports; 410 initial SYN requests; SYN rate of 410.00 packets/second; 384 repeated SYN attempts
+192.168.0.21,1611056341.0,1.0,844,427,427.0,417,27,1,400,vertical_port_scan,True,27 unique destination ports; 427 initial SYN requests; SYN rate of 427.00 packets/second; 400 repeated SYN attempts
+192.168.0.21,1611056342.0,1.0,938,461,461.0,474,30,1,431,vertical_port_scan,True,30 unique destination ports; 461 initial SYN requests; SYN rate of 461.00 packets/second; 431 repeated SYN attempts
+192.168.0.21,1611056343.0,1.0,1092,546,546.0,546,34,1,512,vertical_port_scan,True,34 unique destination ports; 546 initial SYN requests; SYN rate of 546.00 packets/second; 512 repeated SYN attempts
+192.168.0.21,1611056344.0,1.0,948,474,474.0,474,33,1,441,vertical_port_scan,True,33 unique destination ports; 474 initial SYN requests; SYN rate of 474.00 packets/second; 441 repeated SYN attempts
+192.168.0.21,1611056345.0,1.0,1133,565,565.0,565,42,1,523,vertical_port_scan,True,42 unique destination ports; 565 initial SYN requests; SYN rate of 565.00 packets/second; 523 repeated SYN attempts
+192.168.0.21,1611056346.0,1.0,1152,577,577.0,574,50,1,527,vertical_port_scan,True,50 unique destination ports; 577 initial SYN requests; SYN rate of 577.00 packets/second; 527 repeated SYN attempts
+192.168.0.21,1611056347.0,1.0,808,402,402.0,405,46,1,356,vertical_port_scan,True,46 unique destination ports; 402 initial SYN requests; SYN rate of 402.00 packets/second; 356 repeated SYN attempts
+192.168.0.21,1611056348.0,1.0,891,445,445.0,443,51,1,394,vertical_port_scan,True,51 unique destination ports; 445 initial SYN requests; SYN rate of 445.00 packets/second; 394 repeated SYN attempts
+192.168.0.21,1611056349.0,1.0,943,469,469.0,471,59,1,410,vertical_port_scan,True,59 unique destination ports; 469 initial SYN requests; SYN rate of 469.00 packets/second; 410 repeated SYN attempts
+192.168.0.21,1611056350.0,1.0,1037,519,519.0,518,63,1,456,vertical_port_scan,True,63 unique destination ports; 519 initial SYN requests; SYN rate of 519.00 packets/second; 456 repeated SYN attempts
+192.168.0.21,1611056351.0,1.0,729,364,364.0,365,52,1,312,vertical_port_scan,True,52 unique destination ports; 364 initial SYN requests; SYN rate of 364.00 packets/second; 312 repeated SYN attempts
+192.168.0.21,1611056352.0,1.0,768,384,384.0,384,57,1,327,vertical_port_scan,True,57 unique destination ports; 384 initial SYN requests; SYN rate of 384.00 packets/second; 327 repeated SYN attempts
+192.168.0.21,1611056353.0,1.0,770,385,385.0,385,55,1,330,vertical_port_scan,True,55 unique destination ports; 385 initial SYN requests; SYN rate of 385.00 packets/second; 330 repeated SYN attempts
+192.168.0.21,1611056354.0,1.0,916,455,455.0,455,69,1,386,vertical_port_scan,True,69 unique destination ports; 455 initial SYN requests; SYN rate of 455.00 packets/second; 386 repeated SYN attempts
+192.168.0.21,1611056355.0,1.0,937,471,471.0,466,72,1,399,vertical_port_scan,True,72 unique destination ports; 471 initial SYN requests; SYN rate of 471.00 packets/second; 399 repeated SYN attempts
+192.168.0.21,1611056356.0,1.0,849,423,423.0,426,70,1,353,vertical_port_scan,True,70 unique destination ports; 423 initial SYN requests; SYN rate of 423.00 packets/second; 353 repeated SYN attempts
+192.168.0.21,1611056357.0,1.0,950,474,474.0,476,69,1,405,vertical_port_scan,True,69 unique destination ports; 474 initial SYN requests; SYN rate of 474.00 packets/second; 405 repeated SYN attempts
+192.168.0.21,1611056358.0,1.0,871,436,436.0,435,64,1,372,vertical_port_scan,True,64 unique destination ports; 436 initial SYN requests; SYN rate of 436.00 packets/second; 372 repeated SYN attempts
+192.168.0.21,1611056359.0,1.0,841,420,420.0,421,70,1,350,vertical_port_scan,True,70 unique destination ports; 420 initial SYN requests; SYN rate of 420.00 packets/second; 350 repeated SYN attempts
+192.168.0.21,1611056360.0,1.0,963,482,482.0,481,86,1,396,vertical_port_scan,True,86 unique destination ports; 482 initial SYN requests; SYN rate of 482.00 packets/second; 396 repeated SYN attempts
+192.168.0.21,1611056361.0,1.0,1005,502,502.0,503,84,1,418,vertical_port_scan,True,84 unique destination ports; 502 initial SYN requests; SYN rate of 502.00 packets/second; 418 repeated SYN attempts
+192.168.0.21,1611056362.0,1.0,935,468,468.0,467,87,1,381,vertical_port_scan,True,87 unique destination ports; 468 initial SYN requests; SYN rate of 468.00 packets/second; 381 repeated SYN attempts
+192.168.0.21,1611056363.0,1.0,961,480,480.0,481,90,1,390,vertical_port_scan,True,90 unique destination ports; 480 initial SYN requests; SYN rate of 480.00 packets/second; 390 repeated SYN attempts
+192.168.0.21,1611056364.0,1.0,976,487,487.0,486,95,1,392,vertical_port_scan,True,95 unique destination ports; 487 initial SYN requests; SYN rate of 487.00 packets/second; 392 repeated SYN attempts
+192.168.0.21,1611056365.0,1.0,993,496,496.0,497,98,1,398,vertical_port_scan,True,98 unique destination ports; 496 initial SYN requests; SYN rate of 496.00 packets/second; 398 repeated SYN attempts
+192.168.0.21,1611056366.0,1.0,921,460,460.0,460,96,1,364,vertical_port_scan,True,96 unique destination ports; 460 initial SYN requests; SYN rate of 460.00 packets/second; 364 repeated SYN attempts
+192.168.0.21,1611056367.0,1.0,969,484,484.0,482,95,1,389,vertical_port_scan,True,95 unique destination ports; 484 initial SYN requests; SYN rate of 484.00 packets/second; 389 repeated SYN attempts
+192.168.0.21,1611056368.0,1.0,874,436,436.0,438,97,1,339,vertical_port_scan,True,97 unique destination ports; 436 initial SYN requests; SYN rate of 436.00 packets/second; 339 repeated SYN attempts
+192.168.0.21,1611056369.0,1.0,992,495,495.0,495,102,1,393,vertical_port_scan,True,102 unique destination ports; 495 initial SYN requests; SYN rate of 495.00 packets/second; 393 repeated SYN attempts
+192.168.0.21,1611056370.0,1.0,812,406,406.0,406,102,1,304,vertical_port_scan,True,102 unique destination ports; 406 initial SYN requests; SYN rate of 406.00 packets/second; 304 repeated SYN attempts
+192.168.0.21,1611056371.0,1.0,878,439,439.0,439,108,1,331,vertical_port_scan,True,108 unique destination ports; 439 initial SYN requests; SYN rate of 439.00 packets/second; 331 repeated SYN attempts
+192.168.0.21,1611056372.0,1.0,726,363,363.0,363,108,1,255,vertical_port_scan,True,108 unique destination ports; 363 initial SYN requests; SYN rate of 363.00 packets/second; 255 repeated SYN attempts
+192.168.0.21,1611056373.0,1.0,786,393,393.0,393,100,1,293,vertical_port_scan,True,100 unique destination ports; 393 initial SYN requests; SYN rate of 393.00 packets/second; 293 repeated SYN attempts
+192.168.0.21,1611056374.0,1.0,843,420,420.0,420,97,1,323,vertical_port_scan,True,97 unique destination ports; 420 initial SYN requests; SYN rate of 420.00 packets/second; 323 repeated SYN attempts
+192.168.0.21,1611056375.0,1.0,1070,535,535.0,535,117,1,418,vertical_port_scan,True,117 unique destination ports; 535 initial SYN requests; SYN rate of 535.00 packets/second; 418 repeated SYN attempts
+192.168.0.21,1611056376.0,1.0,970,485,485.0,485,103,1,382,vertical_port_scan,True,103 unique destination ports; 485 initial SYN requests; SYN rate of 485.00 packets/second; 382 repeated SYN attempts
+192.168.0.21,1611056377.0,1.0,900,450,450.0,450,109,1,341,vertical_port_scan,True,109 unique destination ports; 450 initial SYN requests; SYN rate of 450.00 packets/second; 341 repeated SYN attempts
+192.168.0.21,1611056378.0,1.0,907,456,456.0,451,118,1,338,vertical_port_scan,True,118 unique destination ports; 456 initial SYN requests; SYN rate of 456.00 packets/second; 338 repeated SYN attempts
+192.168.0.21,1611056379.0,1.0,987,489,489.0,493,113,1,376,vertical_port_scan,True,113 unique destination ports; 489 initial SYN requests; SYN rate of 489.00 packets/second; 376 repeated SYN attempts
+192.168.0.21,1611056380.0,1.0,836,420,420.0,415,113,1,307,vertical_port_scan,True,113 unique destination ports; 420 initial SYN requests; SYN rate of 420.00 packets/second; 307 repeated SYN attempts
+192.168.0.21,1611056381.0,1.0,837,424,424.0,413,110,1,314,vertical_port_scan,True,110 unique destination ports; 424 initial SYN requests; SYN rate of 424.00 packets/second; 314 repeated SYN attempts
+192.168.0.21,1611056382.0,1.0,846,416,416.0,430,101,1,315,vertical_port_scan,True,101 unique destination ports; 416 initial SYN requests; SYN rate of 416.00 packets/second; 315 repeated SYN attempts
+192.168.0.21,1611056383.0,1.0,895,447,447.0,448,107,1,340,vertical_port_scan,True,107 unique destination ports; 447 initial SYN requests; SYN rate of 447.00 packets/second; 340 repeated SYN attempts
+192.168.0.21,1611056384.0,1.0,821,408,408.0,410,104,1,304,vertical_port_scan,True,104 unique destination ports; 408 initial SYN requests; SYN rate of 408.00 packets/second; 304 repeated SYN attempts
+192.168.0.21,1611056385.0,1.0,944,471,471.0,470,117,1,354,vertical_port_scan,True,117 unique destination ports; 471 initial SYN requests; SYN rate of 471.00 packets/second; 354 repeated SYN attempts
+192.168.0.21,1611056386.0,1.0,781,394,394.0,387,116,1,278,vertical_port_scan,True,116 unique destination ports; 394 initial SYN requests; SYN rate of 394.00 packets/second; 278 repeated SYN attempts
+192.168.0.21,1611056387.0,1.0,709,349,349.0,357,104,1,245,vertical_port_scan,True,104 unique destination ports; 349 initial SYN requests; SYN rate of 349.00 packets/second; 245 repeated SYN attempts
+192.168.0.21,1611056388.0,1.0,716,359,359.0,357,97,1,262,vertical_port_scan,True,97 unique destination ports; 359 initial SYN requests; SYN rate of 359.00 packets/second; 262 repeated SYN attempts
+192.168.0.21,1611056389.0,1.0,888,443,443.0,445,107,1,336,vertical_port_scan,True,107 unique destination ports; 443 initial SYN requests; SYN rate of 443.00 packets/second; 336 repeated SYN attempts
+192.168.0.21,1611056390.0,1.0,716,358,358.0,358,99,1,259,vertical_port_scan,True,99 unique destination ports; 358 initial SYN requests; SYN rate of 358.00 packets/second; 259 repeated SYN attempts
+192.168.0.21,1611056391.0,1.0,871,436,436.0,432,96,1,340,vertical_port_scan,True,96 unique destination ports; 436 initial SYN requests; SYN rate of 436.00 packets/second; 340 repeated SYN attempts
+192.168.0.21,1611056392.0,1.0,762,379,379.0,383,85,1,294,vertical_port_scan,True,85 unique destination ports; 379 initial SYN requests; SYN rate of 379.00 packets/second; 294 repeated SYN attempts
+192.168.0.21,1611056393.0,1.0,816,407,407.0,407,80,1,327,vertical_port_scan,True,80 unique destination ports; 407 initial SYN requests; SYN rate of 407.00 packets/second; 327 repeated SYN attempts
+192.168.0.21,1611056394.0,1.0,416,208,208.0,208,54,1,154,vertical_port_scan,True,54 unique destination ports; 208 initial SYN requests; SYN rate of 208.00 packets/second; 154 repeated SYN attempts
+192.168.0.21,1611056395.0,1.0,72,36,36.0,36,16,1,20,repeated_connection_attempts,False,36 initial SYN requests; SYN rate of 36.00 packets/second; 20 repeated SYN attempts
+192.168.0.21,1611056424.0,1.0,7,1,1.0,0,1,1,0,normal,False,
+192.168.0.21,1611056425.0,1.0,15,1,1.0,0,1,1,0,normal,False,
+192.168.0.21,1611056426.0,1.0,45,1,1.0,0,1,1,0,normal,False,
+192.168.0.21,1611056427.0,1.0,50,0,0.0,0,0,0,0,normal,False,
+192.168.0.21,1611056435.0,1.0,4,0,0.0,1,0,0,0,normal,False,
+192.168.0.21,1611056440.0,1.0,8,0,0.0,0,0,0,0,normal,False,
+192.168.0.21,1611056459.0,1.0,3,0,0.0,0,0,0,0,normal,False,
+192.168.0.21,1611056465.0,1.0,9,0,0.0,0,0,0,0,normal,False,
+192.168.0.21,1611056471.0,1.0,9,0,0.0,0,0,0,0,normal,False,
+192.168.0.21,1611056478.0,1.0,8,0,0.0,2,0,0,0,normal,False,

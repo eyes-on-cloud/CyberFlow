@@ -1,0 +1,13 @@
+{
+    "9ab8a2979c6304cb3a83f6cff30658c5ecd7f1561d3c0db548a078073b4568d8": {
+        "capture_id": "capture_9d901981f2df4609be097017a959ea70",
+        "capture_path": "C:\\Users\\asus\\Documents\\CyberFlow\\datasets\\uploads\\capture_9d901981f2df4609be097017a959ea70.pcap",
+        "result_dir": "C:\\Users\\asus\\Documents\\CyberFlow\\datasets\\uploads\\capture_9d901981f2df4609be097017a959ea70\\results",
+        "tshark_version": "TShark (Wireshark) 4.6.10 (v4.6.10-0-geac916f07299).",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230
+    }
+}

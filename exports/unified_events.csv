@@ -1,0 +1,125 @@
+event_type,source_ip,window_start,window_seconds,scan_type,suspicious,syn_packets,syn_rate,unique_destination_ports,unique_destination_ips,repeated_attempts,anomalous_flow_count,lowest_anomaly_score,evidence
+combined_evidence,192.168.0.21,1611056340.0,1.0,vertical_port_scan,True,410,410.0,26,1,384,26,-0.09239703442146474,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056341.0,1.0,vertical_port_scan,True,427,427.0,27,1,400,1,-0.004175114919275802,Suspicious scan behaviour and overlapping anomalous flows
+behavioural_scan_only,192.168.0.21,1611056342.0,1.0,vertical_port_scan,True,461,461.0,30,1,431,0,,Suspicious behavioural scan detection
+combined_evidence,192.168.0.21,1611056343.0,1.0,vertical_port_scan,True,546,546.0,34,1,512,4,-0.04957623539699041,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056344.0,1.0,vertical_port_scan,True,474,474.0,33,1,441,2,-0.00662194706128405,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056345.0,1.0,vertical_port_scan,True,565,565.0,42,1,523,10,-0.04728251976458819,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056346.0,1.0,vertical_port_scan,True,577,577.0,50,1,527,2,-0.014862398645056119,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056347.0,1.0,vertical_port_scan,True,402,402.0,46,1,356,9,-0.10448656254752398,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056348.0,1.0,vertical_port_scan,True,445,445.0,51,1,394,12,-0.10448656254752398,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056349.0,1.0,vertical_port_scan,True,469,469.0,59,1,410,2,-0.011823519431086726,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056350.0,1.0,vertical_port_scan,True,519,519.0,63,1,456,6,-0.05040535712932681,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056351.0,1.0,vertical_port_scan,True,364,364.0,52,1,312,7,-0.05040535712932681,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056352.0,1.0,vertical_port_scan,True,384,384.0,57,1,327,9,-0.05040535712932681,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056353.0,1.0,vertical_port_scan,True,385,385.0,55,1,330,6,-0.0854458519947483,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056354.0,1.0,vertical_port_scan,True,455,455.0,69,1,386,6,-0.03629378001705763,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056355.0,1.0,vertical_port_scan,True,471,471.0,72,1,399,3,-0.02209582992746939,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056356.0,1.0,vertical_port_scan,True,423,423.0,70,1,353,3,-0.02209582992746939,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056357.0,1.0,vertical_port_scan,True,474,474.0,69,1,405,3,-0.02209582992746939,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056358.0,1.0,vertical_port_scan,True,436,436.0,64,1,372,3,-0.06564520911724214,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056359.0,1.0,vertical_port_scan,True,420,420.0,70,1,350,3,-0.06564520911724214,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056360.0,1.0,vertical_port_scan,True,482,482.0,86,1,396,3,-0.06564520911724214,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056361.0,1.0,vertical_port_scan,True,502,502.0,84,1,418,3,-0.06564520911724214,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056362.0,1.0,vertical_port_scan,True,468,468.0,87,1,381,4,-0.0634738138274068,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056363.0,1.0,vertical_port_scan,True,480,480.0,90,1,390,4,-0.0634738138274068,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056364.0,1.0,vertical_port_scan,True,487,487.0,95,1,392,6,-0.07684130237532083,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056365.0,1.0,vertical_port_scan,True,496,496.0,98,1,398,10,-0.08589452833135391,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056366.0,1.0,vertical_port_scan,True,460,460.0,96,1,364,8,-0.07684130237532083,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056367.0,1.0,vertical_port_scan,True,484,484.0,95,1,389,18,-0.07684130237532083,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056368.0,1.0,vertical_port_scan,True,436,436.0,97,1,339,18,-0.11688465620167632,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056369.0,1.0,vertical_port_scan,True,495,495.0,102,1,393,22,-0.11688465620167632,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056370.0,1.0,vertical_port_scan,True,406,406.0,102,1,304,20,-0.11688465620167632,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056371.0,1.0,vertical_port_scan,True,439,439.0,108,1,331,20,-0.11688465620167632,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056372.0,1.0,vertical_port_scan,True,363,363.0,108,1,255,16,-0.11688465620167632,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056373.0,1.0,vertical_port_scan,True,393,393.0,100,1,293,13,-0.09846729531588172,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056374.0,1.0,vertical_port_scan,True,420,420.0,97,1,323,19,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056375.0,1.0,vertical_port_scan,True,535,535.0,117,1,418,17,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056376.0,1.0,vertical_port_scan,True,485,485.0,103,1,382,14,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056377.0,1.0,vertical_port_scan,True,450,450.0,109,1,341,16,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056378.0,1.0,vertical_port_scan,True,456,456.0,118,1,338,10,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056379.0,1.0,vertical_port_scan,True,489,489.0,113,1,376,12,-0.11992932041367921,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056380.0,1.0,vertical_port_scan,True,420,420.0,113,1,307,24,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056381.0,1.0,vertical_port_scan,True,424,424.0,110,1,314,36,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056382.0,1.0,vertical_port_scan,True,416,416.0,101,1,315,47,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056383.0,1.0,vertical_port_scan,True,447,447.0,107,1,340,55,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056384.0,1.0,vertical_port_scan,True,408,408.0,104,1,304,69,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056385.0,1.0,vertical_port_scan,True,471,471.0,117,1,354,77,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056386.0,1.0,vertical_port_scan,True,394,394.0,116,1,278,74,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056387.0,1.0,vertical_port_scan,True,349,349.0,104,1,245,80,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056388.0,1.0,vertical_port_scan,True,359,359.0,97,1,262,80,-0.13459376361410147,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056389.0,1.0,vertical_port_scan,True,443,443.0,107,1,336,79,-0.14272817636047752,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056390.0,1.0,vertical_port_scan,True,358,358.0,99,1,259,69,-0.14272817636047752,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056391.0,1.0,vertical_port_scan,True,436,436.0,96,1,340,56,-0.14272817636047752,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056392.0,1.0,vertical_port_scan,True,379,379.0,85,1,294,45,-0.14272817636047752,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056393.0,1.0,vertical_port_scan,True,407,407.0,80,1,327,41,-0.14272817636047752,Suspicious scan behaviour and overlapping anomalous flows
+combined_evidence,192.168.0.21,1611056394.0,1.0,vertical_port_scan,True,208,208.0,54,1,154,24,-0.10341143391480145,Suspicious scan behaviour and overlapping anomalous flows
+flow_anomaly_only,192.168.0.21,1611056338.748139,1.621246337890625e-05,not_detected,False,0,0.0,0,0,0,1,-0.11631532877483852,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056426.41629,51.93015789985657,not_detected,False,0,0.0,0,0,0,1,-0.10538960644725182,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.902633,0.00013899803161621094,not_detected,False,0,0.0,0,0,0,1,-0.10027475512680961,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.651062,5.888938903808594e-05,not_detected,False,0,0.0,0,0,0,1,-0.10009108356911178,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.75132,9.608268737792969e-05,not_detected,False,0,0.0,0,0,0,1,-0.09974717035729952,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056426.416327,51.92962598800659,not_detected,False,0,0.0,0,0,0,1,-0.09957744249887779,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.603263,5.507469177246094e-05,not_detected,False,0,0.0,0,0,0,1,-0.09929879164971511,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.748541,0.00179290771484375,not_detected,False,0,0.0,0,0,0,1,-0.096526038927503,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.546847,0.0013508796691894531,not_detected,False,0,0.0,0,0,0,1,-0.09477863035628808,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.699265,0.00011897087097167969,not_detected,False,0,0.0,0,0,0,1,-0.09473591607624232,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056337.494925,0.0004680156707763672,not_detected,False,0,0.0,0,0,0,1,-0.09385608641235099,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.651007,7.700920104980469e-05,not_detected,False,0,0.0,0,0,0,1,-0.09317296688743182,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056425.866467,10.02985405921936,not_detected,False,0,0.0,0,0,0,1,-0.0919174464072614,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.751182,0.0002009868621826172,not_detected,False,0,0.0,0,0,0,1,-0.08859264285659929,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.599687,0.0036339759826660156,not_detected,False,0,0.0,0,0,0,1,-0.08729612487052218,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.699111,0.00021696090698242188,not_detected,False,0,0.0,0,0,0,1,-0.08724929069156284,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.750385,0.0008308887481689453,not_detected,False,0,0.0,0,0,0,1,-0.08539683724550329,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.750431,0.0009319782257080078,not_detected,False,0,0.0,0,0,0,1,-0.08539683724550329,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.698119,0.0012531280517578125,not_detected,False,0,0.0,0,0,0,1,-0.08226857732934145,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.698067,0.0012650489807128906,not_detected,False,0,0.0,0,0,0,1,-0.08226857732934145,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056424.851835,11.020263910293579,not_detected,False,0,0.0,0,0,0,1,-0.08178447538805489,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.60044,0.00010395050048828125,not_detected,False,0,0.0,0,0,0,1,-0.08173193299272674,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.548114,0.00011086463928222656,not_detected,False,0,0.0,0,0,0,1,-0.0811372576167666,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.547957,0.00023794174194335938,not_detected,False,0,0.0,0,0,0,1,-0.07733898915264636,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.902349,0.00030303001403808594,not_detected,False,0,0.0,0,0,0,1,-0.07306930817564528,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.599477,0.0010309219360351562,not_detected,False,0,0.0,0,0,0,1,-0.07158534924092863,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.64993,0.0010840892791748047,not_detected,False,0,0.0,0,0,0,1,-0.06998371532514358,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.649992,0.0011169910430908203,not_detected,False,0,0.0,0,0,0,1,-0.06877247360251648,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.547002,0.001130819320678711,not_detected,False,0,0.0,0,0,0,1,-0.06877247360251648,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056337.495229,0.0004630088806152344,not_detected,False,0,0.0,0,0,0,1,-0.06792786894447023,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056425.86637,10.032432079315186,not_detected,False,0,0.0,0,0,0,1,-0.05939809066877899,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.599578,0.001965045928955078,not_detected,False,0,0.0,0,0,0,1,-0.05545184119411395,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.651086,6.580352783203125e-05,not_detected,False,0,0.0,0,0,0,1,-0.05291610025857041,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.547119,0.10279202461242676,not_detected,False,0,0.0,0,0,0,1,-0.04832532214364482,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.800262,7.104873657226562e-05,not_detected,False,0,0.0,0,0,0,1,-0.04723487681929239,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.600523,0.0027370452880859375,not_detected,False,0,0.0,0,0,0,1,-0.04614191298385084,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.699314,8.296966552734375e-05,not_detected,False,0,0.0,0,0,0,1,-0.041566077523472855,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.547073,4.100799560546875e-05,not_detected,False,0,0.0,0,0,0,1,-0.039606881844556296,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.546943,4.601478576660156e-05,not_detected,False,0,0.0,0,0,0,1,-0.03919192667681981,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.75034,7.009506225585938e-05,not_detected,False,0,0.0,0,0,0,1,-0.03774179252633614,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.650062,6.794929504394531e-05,not_detected,False,0,0.0,0,0,0,1,-0.03774179252633614,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.650974,9.107589721679688e-05,not_detected,False,0,0.0,0,0,0,1,-0.0374039424591841,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.800283,9.012222290039062e-05,not_detected,False,0,0.0,0,0,0,1,-0.0374039424591841,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.548191,0.10286092758178711,not_detected,False,0,0.0,0,0,0,1,-0.03441790064650185,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.599633,8.0108642578125e-05,not_detected,False,0,0.0,0,0,0,1,-0.032393633500327756,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.799421,8.296966552734375e-05,not_detected,False,0,0.0,0,0,0,1,-0.029284430642351533,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.54816,0.00010800361633300781,not_detected,False,0,0.0,0,0,0,1,-0.028398919833872216,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.79937,8.893013000488281e-05,not_detected,False,0,0.0,0,0,0,1,-0.02678701487112589,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.599512,9.584426879882812e-05,not_detected,False,0,0.0,0,0,0,1,-0.02536622144423606,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.849932,9.202957153320312e-05,not_detected,False,0,0.0,0,0,0,1,-0.02536622144423606,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.649857,9.799003601074219e-05,not_detected,False,0,0.0,0,0,0,1,-0.02435342692905562,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.84985,0.13564705848693848,not_detected,False,0,0.0,0,0,0,1,-0.022805340159653187,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.698175,0.00010704994201660156,not_detected,False,0,0.0,0,0,0,1,-0.02268038736807365,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.849889,0.130112886428833,not_detected,False,0,0.0,0,0,0,1,-0.022603510366955182,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.799512,0.13372802734375,not_detected,False,0,0.0,0,0,0,1,-0.022603510366955182,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.799469,0.12869000434875488,not_detected,False,0,0.0,0,0,0,1,-0.022603510366955182,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.849885,0.00011301040649414062,not_detected,False,0,0.0,0,0,0,1,-0.020272343185750552,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.750307,1.1004729270935059,not_detected,False,0,0.0,0,0,0,1,-0.01991200685178729,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.698248,1.1020550727844238,not_detected,False,0,0.0,0,0,0,1,-0.01991200685178729,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.697989,0.00012111663818359375,not_detected,False,0,0.0,0,0,0,1,-0.018866958589186744,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.850663,0.12969112396240234,not_detected,False,0,0.0,0,0,0,1,-0.018358982687543213,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.850647,0.13526511192321777,not_detected,False,0,0.0,0,0,0,1,-0.018358982687543213,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.800357,0.13318991661071777,not_detected,False,0,0.0,0,0,0,1,-0.018358982687543213,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.800331,0.13218998908996582,not_detected,False,0,0.0,0,0,0,1,-0.018358982687543213,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.751155,0.0001621246337890625,not_detected,False,0,0.0,0,0,0,1,-0.014719946680094687,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.548047,0.00016188621520996094,not_detected,False,0,0.0,0,0,0,1,-0.014520851658083478,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.850721,0.00018715858459472656,not_detected,False,0,0.0,0,0,0,1,-0.0115668116009503,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056339.850669,0.00021505355834960938,not_detected,False,0,0.0,0,0,0,1,-0.009351476999844288,Isolation Forest flow anomaly without an overlapping suspicious scan window
+flow_anomaly_only,192.168.0.21,1611056338.699072,0.0002181529998779297,not_detected,False,0,0.0,0,0,0,1,-0.008365747980356941,Isolation Forest flow anomaly without an overlapping suspicious scan window

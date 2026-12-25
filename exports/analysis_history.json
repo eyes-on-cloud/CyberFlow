@@ -1,0 +1,152 @@
+[
+    {
+        "capture_id": "capture_43f54435fa344931b9a1f6421f6d1869",
+        "timestamp": "2026-11-22T12:58:13+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_0735427bf07847898fe0122ec13e0645",
+        "timestamp": "2026-11-22T13:30:46+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_394173b61cef4237aa9cdc7383799972",
+        "timestamp": "2026-11-22T13:30:46+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_25f7d53ba0234a19b33076f12b439ad0",
+        "timestamp": "2026-11-22T13:30:49+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_03c304919d65493e89d8aebab5afbe40",
+        "timestamp": "2026-11-22T13:30:49+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_08172dac8a4748c5a3668e763f05b51a",
+        "timestamp": "2026-11-22T13:32:50+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_f623cc2103cf4975a53c1568c22be418",
+        "timestamp": "2026-11-22T13:32:50+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_9d901981f2df4609be097017a959ea70",
+        "timestamp": "2026-11-22T13:41:16+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_fa1e045466f9492fbd94241aa488a6b4",
+        "timestamp": "2026-11-22T14:13:41+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_3a99fb02fea14fbca9a215069b599347",
+        "timestamp": "2026-11-22T14:38:13+05:30",
+        "packet_count": 211,
+        "flow_count": 20,
+        "anomaly_count": 18,
+        "suspicious_windows": 0,
+        "correlated_anomalous_flows": 0,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_678dae4587e64d8fa7fe449bfaec58d6",
+        "timestamp": "2026-11-22T16:02:33+05:30",
+        "packet_count": 28181,
+        "flow_count": 318,
+        "anomaly_count": 313,
+        "suspicious_windows": 1,
+        "correlated_anomalous_flows": 99,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_0932f27429474d0db0af4f480ff969f3",
+        "timestamp": "2026-11-22T18:27:42+05:30",
+        "packet_count": 20349,
+        "flow_count": 208,
+        "anomaly_count": 206,
+        "suspicious_windows": 0,
+        "correlated_anomalous_flows": 0,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_84d070ecfdb24d5f9fa29dde16013bc2",
+        "timestamp": "2026-11-22T18:32:14+05:30",
+        "packet_count": 49695,
+        "flow_count": 5966,
+        "anomaly_count": 299,
+        "suspicious_windows": 55,
+        "correlated_anomalous_flows": 230,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_15ff2c9952914895851e5d9958476fe5",
+        "timestamp": "2026-11-24T13:21:23+05:30",
+        "packet_count": 17596,
+        "flow_count": 275,
+        "anomaly_count": 265,
+        "suspicious_windows": 0,
+        "correlated_anomalous_flows": 0,
+        "tshark_version": "TShark"
+    },
+    {
+        "capture_id": "capture_4507e190d1ce46f1aaf152e21259bc2d",
+        "timestamp": "2026-11-27T15:49:32+05:30",
+        "packet_count": 13344,
+        "flow_count": 264,
+        "anomaly_count": 252,
+        "suspicious_windows": 0,
+        "correlated_anomalous_flows": 0,
+        "tshark_version": "TShark"
+    }
+]

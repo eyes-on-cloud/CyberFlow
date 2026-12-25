@@ -1,0 +1,2 @@
+source_ip,total_flows,anomalous_flows,suspicious_scan_windows,scan_types,correlated_anomalous_flows,max_syn_rate,max_unique_destination_ports,lowest_anomaly_score,assessment
+192.168.0.21,5966,299,55,"{""normal"": 11, ""repeated_connection_attempts"": 3, ""vertical_port_scan"": 55}",230,577.0,118,-0.14272817636047752,Multiple detection signals
