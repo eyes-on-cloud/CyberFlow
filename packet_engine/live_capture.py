@@ -1,4 +1,6 @@
 
+import os
+import shutil
 import subprocess
 import threading
 import time
@@ -8,7 +10,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LIVE_CAPTURE_DIR = PROJECT_ROOT / "datasets" / "live_captures"
 
-WIFI_INTERFACE = "5"
+# Override through the TSHARK_INTERFACE environment variable if needed.
+WIFI_INTERFACE = os.getenv("TSHARK_INTERFACE", "5")
 
 
 class LiveCapture:
@@ -20,10 +23,40 @@ class LiveCapture:
         self.started_at = None
         self.lock = threading.Lock()
 
+    @staticmethod
+    def find_tshark():
+        """Find the TShark executable on the current machine."""
+        tshark_path = shutil.which("tshark")
+
+        if tshark_path:
+            return tshark_path
+
+        # Common Windows installation locations.
+        if os.name == "nt":
+            candidates = [
+                Path(r"C:\Program Files\Wireshark\tshark.exe"),
+                Path(r"C:\Program Files (x86)\Wireshark\tshark.exe"),
+            ]
+
+            for candidate in candidates:
+                if candidate.exists():
+                    return str(candidate)
+
+        return None
+
     def start(self):
         with self.lock:
             if self.process is not None and self.process.poll() is None:
                 raise RuntimeError("A live capture is already running.")
+
+            tshark = self.find_tshark()
+
+            if not tshark:
+                raise RuntimeError(
+                    "TShark is not installed or could not be found. "
+                    "Install Wireshark with TShark enabled and ensure "
+                    "the executable is available."
+                )
 
             LIVE_CAPTURE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -31,7 +64,7 @@ class LiveCapture:
             self.capture_path = LIVE_CAPTURE_DIR / filename
 
             command = [
-                "tshark",
+                tshark,
                 "-i", self.interface,
                 "-w", str(self.capture_path)
             ]
@@ -86,4 +119,3 @@ class LiveCapture:
             self.process is not None
             and self.process.poll() is None
         )
-
