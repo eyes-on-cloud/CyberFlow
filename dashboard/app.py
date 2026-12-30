@@ -1875,17 +1875,30 @@ elif page == "PCAP Upload & Analysis":
     if history:
         history_df = pd.DataFrame(history)
 
-        history_df["timestamp"] = pd.to_datetime(
-            history_df["timestamp"]
-        ).dt.strftime("%d-%m-%Y %I:%M:%S %p")
+        history_df["timestamp_parsed"] = pd.to_datetime(
+        history_df["timestamp"],
+        format="mixed",
+        errors="coerce",
+        utc=True
+        )
+        
+        history_df = history_df.sort_values(
+            "timestamp_parsed",
+            ascending=False
+        )
+        
+        history_df["timestamp"] = (
+            history_df["timestamp_parsed"]
+            .dt.strftime("%d-%m-%Y %I:%M:%S %p")
+            .fillna("Unknown")
+        )
+        
+        history_df = history_df.drop(columns=["timestamp_parsed"])
+            
 
         st.metric("Total PCAP Analyses", len(history_df))
 
         st.dataframe(
-            history_df.sort_values(
-                "timestamp",
-                ascending=False
-            ),
             use_container_width=True,
             hide_index=True
         )
