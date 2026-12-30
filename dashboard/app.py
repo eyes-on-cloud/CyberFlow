@@ -452,9 +452,6 @@ if "active_dataset_id" not in st.session_state:
         if available_captures else BASELINE_DATASET_ID
     )
 
-if "active_dataset_selector" not in st.session_state:
-    st.session_state.active_dataset_selector = st.session_state.active_dataset_id
-
 valid_dataset_ids = [BASELINE_DATASET_ID] + [
     item["capture_id"] for item in available_captures
 ]
@@ -466,7 +463,7 @@ selected_dataset_id = st.sidebar.selectbox(
     "Dashboard data source",
     options=valid_dataset_ids,
     format_func=lambda value: capture_labels.get(value, value),
-    key="active_dataset_selector",
+    key=f"active_dataset_selector_{st.session_state.active_dataset_id}",
 )
 st.session_state.active_dataset_id = selected_dataset_id
 
@@ -2095,7 +2092,6 @@ elif page == "PCAP Upload & Analysis":
             st.session_state.pcap_pipeline_result = result
             add_analysis_record(result)
             st.session_state.active_dataset_id = result["capture_id"]
-            st.session_state["active_dataset_selector"] = result["capture_id"]
             st.success("PCAP analysis completed successfully!")
             st.rerun()
 
