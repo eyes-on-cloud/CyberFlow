@@ -1,5 +1,4 @@
 import sys
-import subprocess
 from pathlib import Path
 import json
 
@@ -16,8 +15,6 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 from packet_engine.pcap_pipeline import run_pcap_pipeline
-from packet_engine.live_capture import LiveCapture
-from types import SimpleNamespace
 from packet_engine.comparison_cache import run_or_reuse_analysis
 from packet_engine.history_manager import add_analysis_record, load_history
 from packet_engine.pcap_comparator import (
@@ -219,7 +216,6 @@ def sidebar_navigation(label, icon):
 st.sidebar.caption("MONITORING")
 
 sidebar_navigation("Overview", "📊")
-sidebar_navigation("Live Capture", "📡")
 sidebar_navigation("PCAP Upload & Analysis", "📂")
 sidebar_navigation("Network Traffic", "🌐")
 
@@ -2628,29 +2624,12 @@ elif page == "Big Data Analytics":
     st.title("Big Data Analytics — PySpark")
 
     st.write(
-        "Analyse network traffic using Apache Spark. "
-        "Switch between the original PCAP dataset and "
-        "traffic captured from your live Wi-Fi session."
+        "Analyse network traffic from the included PCAP dataset "
+        "using Apache Spark."
     )
 
-    # Dataset selector
-    dataset_choice = st.segmented_control(
-        "Select Network Dataset",
-        options=[
-            "Original PCAP Dataset",
-            "Latest Live Capture"
-        ],
-        default="Original PCAP Dataset",
-        selection_mode="single"
-    )
-    
-
-    if dataset_choice == "Original PCAP Dataset":
-        spark_dir = ROOT_DIR / "exports" / "spark_analysis"
-        input_description = "exports/flows.csv"
-    else:
-        spark_dir = ROOT_DIR / "exports" / "spark_analysis_live"
-        input_description = "Latest Live Capture"
+    spark_dir = ROOT_DIR / "exports" / "spark_analysis"
+    input_description = "exports/flows.csv"
 
     st.info(
         f"Execution mode: PySpark local[*] | "
@@ -2795,192 +2774,4 @@ elif page == "Live Capture":
         st.session_state.live_capture_controller = LiveCapture(interface="5")
 
     if "live_capture_path" not in st.session_state:
-        st.session_state.live_capture_path = None
-
-    if "live_capture_result" not in st.session_state:
-        st.session_state.live_capture_result = None
-
-    controller = st.session_state.live_capture_controller
-    is_running = controller.is_running()
-
-    st.subheader("Capture Controls")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        if st.button(
-            "Start Live Capture",
-            disabled=is_running,
-            use_container_width=True
-        ):
-            try:
-                capture_path = controller.start()
-                st.session_state.live_capture_path = capture_path
-                st.session_state.live_capture_result = None
-                st.success("Live capture started successfully.")
-                st.rerun()
-
-            except Exception as error:
-                st.error(f"Could not start capture: {error}")
-
-    with col2:
-        if st.button(
-            "Stop Live Capture",
-            disabled=not is_running,
-            use_container_width=True
-        ):
-            try:
-                capture_path = controller.stop()
-                st.session_state.live_capture_path = capture_path
-                st.success("Capture stopped successfully.")
-                st.rerun()
-
-            except Exception as error:
-                st.error(f"Could not stop capture: {error}")
-
-    # Capture status
-    if controller.is_running():
-        st.success("Capture Status: RUNNING")
-        st.write("TShark is capturing traffic on Wi-Fi interface 5.")
-
-    else:
-        st.warning("Capture Status: STOPPED")
-
-    capture_path = st.session_state.live_capture_path
-
-    if capture_path:
-        st.write("**Capture file:**", capture_path)
-
-        capture_file = Path(capture_path)
-
-        if capture_file.exists():
-            st.metric(
-                "Capture File Size",
-                f"{capture_file.stat().st_size / 1024:.2f} KB"
-            )
-
-    # Analyse captured traffic
-    if capture_path and not controller.is_running():
-
-        st.divider()
-        st.subheader("Analyse Captured Traffic")
-
-        if st.button(
-            "Analyse Captured PCAP",
-            use_container_width=True
-        ):
-
-            try:
-                capture_file = Path(capture_path)
-
-                if not capture_file.exists():
-                    raise FileNotFoundError("Capture file not found.")
-
-                if capture_file.stat().st_size == 0:
-                    raise ValueError("Capture file is empty.")
-
-                uploaded_capture = SimpleNamespace(
-                    name=capture_file.name,
-                    getvalue=lambda: capture_file.read_bytes()
-                )
-
-                with st.spinner(
-                    "Running packet extraction, flow generation, "
-                    "ML detection and behavioural analysis..."
-                ):
-                    result = run_pcap_pipeline(uploaded_capture)
-
-                
-                st.session_state.live_capture_result = result
-
-                add_analysis_record(result)
-
-                # Automatically run PySpark on the newly captured flows
-                flows_file = (
-                    Path(result["result_dir"]) / "flows.csv"
-                )
-
-                spark_output = (
-                    ROOT_DIR / "exports" / "spark_analysis_live"
-                )
-
-                if not flows_file.exists():
-                    raise FileNotFoundError(
-                        f"Generated flows file not found: {flows_file}"
-                    )
-
-                with st.spinner(
-                    "Running PySpark analytics on live network traffic..."
-                ):
-                    spark_process = subprocess.run(
-                        [
-                            sys.executable,
-                            "-m",
-                            "scripts.spark_analysis",
-                            "--input",
-                            str(flows_file),
-                            "--output",
-                            str(spark_output)
-                        ],
-                        capture_output=True,
-                        text=True
-                    )
-
-                if spark_process.returncode != 0:
-                    st.error("PySpark analysis failed.")
-                    st.code(spark_process.stderr[-5000:])
-                else:
-                    st.success(
-                        "Live traffic analysis and PySpark analytics "
-                        "completed successfully!"
-                    )
-                    st.info(
-                        "Live Spark results updated in "
-                        "exports/spark_analysis_live"
-                    )
-
-
-            except Exception as error:
-                st.error(f"Analysis failed: {error}")
-
-    # Display analysis results
-    result = st.session_state.live_capture_result
-
-    if result:
-
-        st.divider()
-        st.subheader("Live Traffic Analysis Results")
-
-        c1, c2, c3, c4 = st.columns(4)
-
-        c1.metric("Packets", result["packet_count"])
-        c2.metric("Network Flows", result["flow_count"])
-        c3.metric("ML Anomalies", result["anomaly_count"])
-        c4.metric(
-            "Suspicious Windows",
-            result["suspicious_windows"]
-        )
-
-        st.metric(
-            "Correlated Anomalous Flows",
-            result["correlated_anomalous_flows"]
-        )
-
-        st.write("**TShark Version:**", result["tshark_version"])
-        st.write("**Analysis ID:**", result["capture_id"])
-        st.write("**Results Directory:**", result["result_dir"])
-
-        st.success(
-            "Analysis results have also been added to CyberFlow history."
-        )
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
-
-st.divider()
-
-st.caption(
-    "CyberFlow | Network Traffic Analysis and "
-    "Anomaly Detection | Academic Project"
-)
+        st.session_state.live_capt
