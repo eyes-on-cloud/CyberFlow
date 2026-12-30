@@ -93,12 +93,182 @@ def load_json(path):
         return json.load(file)
 
 
-anomalies = load_csv(ANOMALY_FILE)
-scans = load_csv(SCAN_FILE)
-events = load_csv(UNIFIED_FILE)
-source_summary = load_csv(SOURCE_FILE)
-summary = load_json(SUMMARY_FILE)
-flows = load_csv(EXPORT_DIR / "flows.csv")
+# The baseline files remain available as the original reference dataset.
+baseline_data = {
+    "anomalies": load_csv(ANOMALY_FILE),
+    "scans": load_csv(SCAN_FILE),
+    "events": load_csv(UNIFIED_FILE),
+    "source_summary": load_csv(SOURCE_FILE),
+    "summary": load_json(SUMMARY_FILE),
+    "flows": load_csv(EXPORT_DIR / "flows.csv"),
+}
+
+
+def build_uploaded_events(unified_df):
+    """Convert per-flow upload results into investigation event records."""
+    if unified_df.empty:
+        return pd.DataFrame(columns=[
+            "event_type", "source_ip", "window_start", "window_seconds",
+            "scan_type", "suspicious", "syn_packets", "syn_rate",
+            "unique_destination_ports", "unique_destination_ips",
+            "repeated_attempts", "anomalous_flow_count",
+            "lowest_anomaly_score", "evidence"
+        ])
+
+    data = unified_df.copy()
+    if "combined_status" not in data.columns:
+        return pd.DataFrame()
+
+    data = data[data["combined_status"].astype(str).str.lower() != "normal"].copy()
+    if data.empty:
+        return pd.DataFrame()
+
+    data["event_type"] = data["combined_status"].replace({
+        "behavioural_scan_only": "behavioural_scan_only"
+    })
+    data["source_ip"] = data.get("src_ip", "")
+    data["window_start"] = pd.to_numeric(
+        data["first_seen"] if "first_seen" in data.columns else pd.Series(index=data.index, dtype=float),
+        errors="coerce"
+    )
+    last_seen = pd.to_numeric(
+        data["last_seen"] if "last_seen" in data.columns else pd.Series(index=data.index, dtype=float),
+        errors="coerce"
+    )
+    data["window_seconds"] = (last_seen - data["window_start"]).clip(lower=0)
+    data["scan_type"] = data.get("scan_type", "not_detected")
+    data["suspicious"] = data.get("correlated_scan", False)
+    data["syn_packets"] = 0
+    data["syn_rate"] = 0.0
+    data["unique_destination_ports"] = 0
+    data["unique_destination_ips"] = 0
+    data["repeated_attempts"] = 0
+    data["anomalous_flow_count"] = (
+        data.get("status", pd.Series(index=data.index, dtype=str))
+        .astype(str).str.lower().eq("anomaly").astype(int)
+    )
+    data["lowest_anomaly_score"] = pd.to_numeric(
+        data["anomaly_score"] if "anomaly_score" in data.columns
+        else pd.Series(index=data.index, dtype=float), errors="coerce"
+    )
+    data["evidence"] = data["event_type"].map({
+        "combined_evidence": "Flow anomaly correlated with suspicious scan behaviour",
+        "flow_anomaly_only": "Isolation Forest flow anomaly without correlated scan evidence",
+        "behavioural_scan_only": "Suspicious behavioural activity correlated with this flow",
+    }).fillna("Detection evidence from uploaded capture")
+
+    columns = [
+        "event_type", "source_ip", "window_start", "window_seconds",
+        "scan_type", "suspicious", "syn_packets", "syn_rate",
+        "unique_destination_ports", "unique_destination_ips",
+        "repeated_attempts", "anomalous_flow_count",
+        "lowest_anomaly_score", "evidence"
+    ]
+    return data[columns].reset_index(drop=True)
+
+
+def build_uploaded_source_summary(unified_df, scan_df):
+    """Build source-IP intelligence directly from the active upload."""
+    if unified_df.empty or "src_ip" not in unified_df.columns:
+        return pd.DataFrame()
+
+    rows = []
+    for source_ip, group in unified_df.groupby("src_ip"):
+        source_scans = (
+            scan_df[scan_df["source_ip"].astype(str) == str(source_ip)]
+            if not scan_df.empty and "source_ip" in scan_df.columns
+            else pd.DataFrame()
+        )
+        suspicious_scans = (
+            source_scans[
+                source_scans["suspicious"].astype(str).str.lower().isin(["true", "1"])
+            ]
+            if not source_scans.empty and "suspicious" in source_scans.columns
+            else pd.DataFrame()
+        )
+        anomalous = (
+            group["status"].astype(str).str.lower().eq("anomaly")
+            if "status" in group.columns else pd.Series(False, index=group.index)
+        )
+        correlated = (
+            group["correlated_scan"].astype(str).str.lower().isin(["true", "1"])
+            if "correlated_scan" in group.columns else pd.Series(False, index=group.index)
+        )
+        combined = (
+            group["combined_status"].astype(str).eq("combined_evidence")
+            if "combined_status" in group.columns else pd.Series(False, index=group.index)
+        )
+        scan_types = (
+            source_scans["scan_type"].value_counts().to_dict()
+            if not source_scans.empty and "scan_type" in source_scans.columns else {}
+        )
+        scores = pd.to_numeric(
+            group["anomaly_score"] if "anomaly_score" in group.columns
+            else pd.Series(dtype=float), errors="coerce"
+        )
+        syn_rates = (
+            pd.to_numeric(source_scans["syn_rate"], errors="coerce")
+            if not source_scans.empty and "syn_rate" in source_scans.columns
+            else pd.Series(dtype=float)
+        )
+        port_counts = (
+            pd.to_numeric(source_scans["unique_destination_ports"], errors="coerce")
+            if not source_scans.empty and "unique_destination_ports" in source_scans.columns
+            else pd.Series(dtype=float)
+        )
+
+        rows.append({
+            "source_ip": source_ip,
+            "total_flows": len(group),
+            "anomalous_flows": int(anomalous.sum()),
+            "suspicious_scan_windows": len(suspicious_scans),
+            "scan_types": json.dumps(scan_types),
+            "correlated_anomalous_flows": int((anomalous & correlated).sum()),
+            "max_syn_rate": float(syn_rates.max()) if syn_rates.notna().any() else 0,
+            "max_unique_destination_ports": int(port_counts.max()) if port_counts.notna().any() else 0,
+            "lowest_anomaly_score": float(scores.min()) if scores.notna().any() else None,
+            "assessment": (
+                "Multiple detection signals" if anomalous.any() and not suspicious_scans.empty
+                else "Flow anomalies detected" if anomalous.any()
+                else "Suspicious behavioural activity" if not suspicious_scans.empty
+                else "No suspicious activity detected by current detectors"
+            ),
+        })
+    return pd.DataFrame(rows)
+
+
+def build_uploaded_summary(anomaly_df, scan_df, unified_df, event_df):
+    """Calculate overview metrics from the selected uploaded capture."""
+    anomaly_count = (
+        int(anomaly_df["status"].astype(str).str.lower().eq("anomaly").sum())
+        if not anomaly_df.empty and "status" in anomaly_df.columns else 0
+    )
+    suspicious_count = (
+        int(scan_df["suspicious"].astype(str).str.lower().isin(["true", "1"]).sum())
+        if not scan_df.empty and "suspicious" in scan_df.columns else 0
+    )
+    correlated_count = (
+        int((
+            unified_df["status"].astype(str).str.lower().eq("anomaly")
+            & unified_df["correlated_scan"].astype(str).str.lower().isin(["true", "1"])
+        ).sum())
+        if not unified_df.empty and {"status", "correlated_scan"}.issubset(unified_df.columns)
+        else 0
+    )
+    event_counts = (
+        event_df["event_type"].value_counts().to_dict()
+        if not event_df.empty and "event_type" in event_df.columns else {}
+    )
+    return {
+        "total_flows": len(anomaly_df),
+        "anomalous_flows": anomaly_count,
+        "normal_flows": max(len(anomaly_df) - anomaly_count, 0),
+        "total_scan_windows": len(scan_df),
+        "suspicious_scan_windows": suspicious_count,
+        "correlated_anomalous_flows": correlated_count,
+        "unified_event_counts": event_counts,
+        "total_unified_events": len(event_df),
+    }
 
 
 # --------------------------------------------------
@@ -252,8 +422,72 @@ page = st.session_state.active_page
 
 st.sidebar.divider()
 
+# Select the active capture for every dashboard section.
+BASELINE_DATASET_ID = "__baseline__"
+history_records = load_history()
+available_captures = []
+for record in history_records:
+    capture_id = record.get("capture_id")
+    result_dir = ROOT_DIR / "datasets" / "uploads" / str(capture_id) / "results"
+    expected = [
+        "flows.csv", "anomaly_results.csv",
+        "behavioral_results.csv", "unified_results.csv"
+    ]
+    if capture_id and all((result_dir / name).is_file() for name in expected):
+        available_captures.append(record)
+
+available_captures.sort(key=lambda item: item.get("timestamp", ""), reverse=True)
+capture_labels = {
+    BASELINE_DATASET_ID: "Original dataset — java_rmi2.pcap"
+}
+for record in available_captures:
+    capture_id = record["capture_id"]
+    timestamp = record.get("timestamp", "")
+    short_time = timestamp.replace("T", " ")[:16] if timestamp else "date unavailable"
+    capture_labels[capture_id] = f"Uploaded capture — {capture_id[:12]} ({short_time})"
+
+if "active_dataset_id" not in st.session_state:
+    st.session_state.active_dataset_id = (
+        available_captures[0]["capture_id"]
+        if available_captures else BASELINE_DATASET_ID
+    )
+
+valid_dataset_ids = [BASELINE_DATASET_ID] + [
+    item["capture_id"] for item in available_captures
+]
+if st.session_state.active_dataset_id not in valid_dataset_ids:
+    st.session_state.active_dataset_id = BASELINE_DATASET_ID
+
+st.sidebar.caption("ACTIVE DATASET")
+selected_dataset_id = st.sidebar.selectbox(
+    "Dashboard data source",
+    options=valid_dataset_ids,
+    format_func=lambda value: capture_labels.get(value, value),
+    key="active_dataset_selector",
+)
+st.session_state.active_dataset_id = selected_dataset_id
+
+if selected_dataset_id == BASELINE_DATASET_ID:
+    anomalies = baseline_data["anomalies"]
+    scans = baseline_data["scans"]
+    events = baseline_data["events"]
+    source_summary = baseline_data["source_summary"]
+    summary = baseline_data["summary"]
+    flows = baseline_data["flows"]
+    active_dataset_label = "java_rmi2.pcap"
+else:
+    active_result_dir = ROOT_DIR / "datasets" / "uploads" / selected_dataset_id / "results"
+    anomalies = load_csv(active_result_dir / "anomaly_results.csv")
+    scans = load_csv(active_result_dir / "behavioral_results.csv")
+    flows = load_csv(active_result_dir / "flows.csv")
+    uploaded_unified = load_csv(active_result_dir / "unified_results.csv")
+    events = build_uploaded_events(uploaded_unified)
+    source_summary = build_uploaded_source_summary(uploaded_unified, scans)
+    summary = build_uploaded_summary(anomalies, scans, uploaded_unified, events)
+    active_dataset_label = f"Uploaded capture {selected_dataset_id[:12]}"
+
 st.sidebar.caption("CURRENT DATASET")
-st.sidebar.write("📁 java_rmi2.pcap")
+st.sidebar.write(f"📁 {active_dataset_label}")
 
 if st.sidebar.button(
     "🔄 Refresh Dashboard",
@@ -1857,7 +2091,10 @@ elif page == "PCAP Upload & Analysis":
 
             st.session_state.pcap_pipeline_result = result
             add_analysis_record(result)
+            st.session_state.active_dataset_id = result["capture_id"]
+            st.session_state["active_dataset_selector"] = result["capture_id"]
             st.success("PCAP analysis completed successfully!")
+            st.rerun()
 
         except Exception as error:
             st.error(f"Analysis failed: {error}")
@@ -1895,6 +2132,7 @@ elif page == "PCAP Upload & Analysis":
         st.metric("Total PCAP Analyses", len(history_df))
 
         st.dataframe(
+            history_df,
             use_container_width=True,
             hide_index=True
         )
@@ -2621,134 +2859,107 @@ elif page == "PCAP Comparison":
 
 elif page == "Big Data Analytics":
 
-    st.title("Big Data Analytics — PySpark")
-
+    st.title("Big Data Analytics — Network Flow Aggregation")
     st.write(
-        "Analyse network traffic from the included PCAP dataset "
-        "using Apache Spark."
+        "Explore scalable-style aggregations over the currently selected "
+        "capture's flow records."
     )
+    st.info(f"Active dataset: {active_dataset_label}")
 
-    spark_dir = ROOT_DIR / "exports" / "spark_analysis"
-    input_description = "exports/flows.csv"
+    if flows.empty:
+        st.warning("No flow records are available for this dataset.")
+    else:
+        analytics_df = flows.copy()
+        for column in ["packet_count", "byte_count", "src_port", "dst_port"]:
+            if column in analytics_df.columns:
+                analytics_df[column] = pd.to_numeric(
+                    analytics_df[column], errors="coerce"
+                )
 
-    st.info(
-        f"Execution mode: PySpark local[*] | "
-        f"Dataset: {input_description}"
-    )
+        protocol_df = (
+            analytics_df.groupby("protocol", dropna=False)
+            .agg(
+                flow_count=("flow_id", "count"),
+                total_packets=("packet_count", "sum"),
+                total_bytes=("byte_count", "sum"),
+            )
+            .reset_index()
+            .sort_values("flow_count", ascending=False)
+        )
 
+        source_df = (
+            analytics_df.groupby("src_ip", dropna=False)
+            .agg(
+                flow_count=("flow_id", "count"),
+                total_packets=("packet_count", "sum"),
+                total_bytes=("byte_count", "sum"),
+            )
+            .reset_index()
+            .sort_values("flow_count", ascending=False)
+            .head(100)
+        )
 
-    # Load analytical result files
-    protocol_file = spark_dir / "protocol_distribution.csv"
-    source_file = spark_dir / "source_ip_analysis.csv"
-    port_file = spark_dir / "port_analysis.csv"
-    top_flows_file = spark_dir / "top_flows.csv"
+        port_df = (
+            analytics_df.groupby("dst_port", dropna=False)
+            .agg(
+                flow_count=("flow_id", "count"),
+                total_packets=("packet_count", "sum"),
+                total_bytes=("byte_count", "sum"),
+            )
+            .reset_index()
+            .sort_values("flow_count", ascending=False)
+            .head(100)
+        )
 
-    required_files = [
-        protocol_file,
-        source_file,
-        port_file,
-        top_flows_file
-    ]
+        top_flows_df = analytics_df.sort_values(
+            "packet_count", ascending=False
+        ).head(10)
 
-    if all(file.exists() for file in required_files):
-
-        protocol_df = pd.read_csv(protocol_file)
-        source_df = pd.read_csv(source_file)
-        port_df = pd.read_csv(port_file)
-        top_flows_df = pd.read_csv(top_flows_file)
-
-        st.subheader("Dataset Overview")
-
-        total_flows = int(protocol_df["flow_count"].sum())
-        total_packets = int(protocol_df["total_packets"].sum())
-        total_bytes = int(protocol_df["total_bytes"].sum())
+        total_flows = len(analytics_df)
+        total_packets = int(analytics_df["packet_count"].fillna(0).sum())
+        total_bytes = int(analytics_df["byte_count"].fillna(0).sum())
 
         col1, col2, col3 = st.columns(3)
-
         col1.metric("Total Flows Processed", f"{total_flows:,}")
         col2.metric("Total Packets", f"{total_packets:,}")
         col3.metric("Total Bytes", f"{total_bytes:,}")
 
         st.divider()
-
         st.subheader("1. Protocol Distribution")
-
         col1, col2 = st.columns(2)
-
         with col1:
-            st.dataframe(
-                protocol_df,
-                use_container_width=True,
-                hide_index=True
-            )
-
+            st.dataframe(protocol_df, use_container_width=True, hide_index=True)
         with col2:
             fig = px.pie(
                 protocol_df,
                 names="protocol",
                 values="flow_count",
-                title="Network Flows by Protocol"
+                title="Network Flows by Protocol",
             )
             st.plotly_chart(fig, use_container_width=True)
 
         st.divider()
-
         st.subheader("2. Source IP Traffic Aggregation")
-
-        st.dataframe(
-            source_df,
-            use_container_width=True,
-            hide_index=True
-        )
+        st.dataframe(source_df, use_container_width=True, hide_index=True)
 
         st.divider()
-
-        st.subheader("3. Top Destination Ports")
-
+        st.subheader("3. Top Destination / Endpoint Ports")
         fig = px.bar(
             port_df.head(15),
             x="dst_port",
             y="flow_count",
-            title="Top 15 Destination Ports by Flow Count"
+            title="Top 15 Flow Endpoint Ports",
         )
-
         st.plotly_chart(fig, use_container_width=True)
-
-        st.dataframe(
-            port_df,
-            use_container_width=True,
-            hide_index=True
-        )
+        st.dataframe(port_df.head(15), use_container_width=True, hide_index=True)
 
         st.divider()
-
         st.subheader("4. Top 10 Network Flows")
+        st.dataframe(top_flows_df, use_container_width=True, hide_index=True)
 
-        st.dataframe(
-            top_flows_df,
-            use_container_width=True,
-            hide_index=True
-        )
-
-        st.divider()
-
-        st.subheader("PySpark Processing Information")
-
-        st.write("**Framework:** Apache Spark / PySpark")
-        st.write("**Execution Mode:** local[*]")
-        st.write(f"**Input Dataset:** {input_description}")
-        st.write("**Processing:** Aggregation, grouping, sorting and filtering")
-        st.write("**Output:** Four CSV analytical result files")
-
-        st.success(
-            f"PySpark results loaded successfully: {dataset_choice}"
-        )
-
-    else:
-
-        st.warning(
-            f"Spark results are missing for {dataset_choice}. "
-            "Run the PySpark analysis script for this dataset first."
+        st.caption(
+            "These aggregations are calculated from the active capture's "
+            "flow records. Endpoint ports are canonicalized by the flow generator."
         )
 
 
