@@ -452,6 +452,9 @@ if "active_dataset_id" not in st.session_state:
         if available_captures else BASELINE_DATASET_ID
     )
 
+if "active_dataset_selector" not in st.session_state:
+    st.session_state.active_dataset_selector = st.session_state.active_dataset_id
+
 valid_dataset_ids = [BASELINE_DATASET_ID] + [
     item["capture_id"] for item in available_captures
 ]
